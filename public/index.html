@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+    <title>Assignment-1</title>
+</head>
+<body>
+    <div class="wrapper">
+        <header>
+            <div class="container">
+                <div class="header__content">
+                    <h1 class="header__title title">Assignment-1</h1>
+                    <nav class="header__nav">
+                        <ul class="header__nav-list">
+                            <li class="header__nav-item"><a href="">Link 1</a></li>
+                            <li class="header__nav-item"><a href="">Link 2</a></li>
+                            <li class="header__nav-item"><a href="">Link 3</a></li>
+                            <li class="header__nav-item"><a href="">Link 4</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </header>        
+        <main>
+            <div class="container">
+                <div class="main__content">    
+                    <h2 class="form__title title">Elo Rating Calculator</h2>
+                    <form class="form" method="post" action="/calculate">
+                        <div class="form__field">
+                            <label for="ratingA">Team A rating</label>
+                            <input id="ratingA" name="ratingA" type="number" min="0" max="4000" required>
+                        </div>
+                        <div class="form__field">
+                            <label for="ratingB">Team B rating</label>
+                            <input id="ratingB" name="ratingB" type="number" min="0" max="4000" required>
+                        </div>
+                        <div class="form__field">
+                            <label for="result">Result</label>
+                            <select id="result" name="result" required>
+                                <option value="A">Team A wins</option>
+                                <option value="draw">Draw</option>
+                                <option value="B">Team B wins</option>
+                            </select>
+                        </div>
+                        <div class="form__field">
+                            <label for="kFactor">K-factor</label>
+                            <select id="kFactor" name="kFactor" required>
+                            <option value="16">16 — stable</option>
+                            <option value="24">24 — standard</option>
+                            <option value="32">32 — fast</option>
+                            </select>
+                        </div>
+                        <div class="actions">
+                            <button type="submit" class="button">Calculate ratings</button>
+                        </div>
+                    </form>       
+                </div>
+            </div>
+        </main>
+        <footer>
+            <div class="container">
+                <div class="footer__content">
+                    <div class="footer__right">
+                        <h1 class="footer__title title">Sarsenbekov Sanzhar, 251349</h1>
+                        <span>© 2026 Back-End Assignment-1</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
