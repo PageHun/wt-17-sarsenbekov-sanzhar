@@ -1,0 +1,34 @@
+[
+  {
+    "id": "5714f83a-3f15-4295-89a6-fd0bc65672fd",
+    "input": {
+      "ratingA": 200,
+      "ratingB": 600,
+      "result": "A",
+      "kFactor": 16
+    },
+    "result": {
+      "newRatingA": 215,
+      "newRatingB": 585,
+      "changeA": 15,
+      "changeB": -15
+    },
+    "createdAt": "2026-12-13T16:19:13.932Z"
+  },
+  {
+    "id": "b2737183-39e2-48fc-8fa7-93b79a94f5ce",
+    "input": {
+      "ratingA": 500,
+      "ratingB": 300,
+      "result": "A",
+      "kFactor": 16
+    },
+    "result": {
+      "newRatingA": 504,
+      "newRatingB": 296,
+      "changeA": 4,
+      "changeB": -4
+    },
+    "createdAt": "2026-12-13T16:19:58.239Z"
+  }
+]
