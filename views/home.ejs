@@ -1,0 +1,33 @@
+<%- include('partials/header', { title }) %>
+<h1 class="title page-title"><%= title %></h1>
+<section class="card">
+  <h2>Elo match journal</h2>
+  <p>
+    This application stores Elo-rated matches between two players. You can create,
+    view, edit, filter, sort and delete match records, and use the built-in Elo
+    calculator to compute new ratings after a game.
+  </p>
+  <p>
+    Variant 17: Elo rating calculator. Data is stored in a JSON file and served
+    through an Express MVC application.
+  </p>
+</section>
+<section class="link-grid" aria-label="Main sections">
+  <a class="card card--link" href="/matches">
+    <h3>Matches</h3>
+    <p>Browse, search and manage match records.</p>
+  </a>
+  <a class="card card--link" href="/matches/new">
+    <h3>New match</h3>
+    <p>Add a new match to the journal.</p>
+  </a>
+  <a class="card card--link" href="/calculator">
+    <h3>Calculator</h3>
+    <p>Calculate new Elo ratings for two teams.</p>
+  </a>
+  <a class="card card--link" href="/about">
+    <h3>About</h3>
+    <p>Author, student ID, variant and domain.</p>
+  </a>
+</section>
+<%- include('partials/footer') %>

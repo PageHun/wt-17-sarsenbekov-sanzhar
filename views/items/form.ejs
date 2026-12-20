@@ -1,0 +1,82 @@
+<%- include('../partials/header', { title }) %>
+<%
+  const data = item || {};
+  const errs = errors || {};
+  const values = {
+    playerA: data.playerA ?? '',
+    playerB: data.playerB ?? '',
+    ratingA: data.ratingA ?? '',
+    ratingB: data.ratingB ?? '',
+    result: data.result ?? 'A',
+    kFactor: data.kFactor ?? '24',
+    status: data.status ?? 'scheduled',
+    notes: data.notes ?? '',
+  };
+%>
+<div class="page-header">
+  <h1 class="title page-title"><%= title %></h1>
+  <a class="button button--secondary" href="/matches">Cancel</a>
+</div>
+
+<% if (formError) { %>
+  <p class="form-error" role="alert"><%= formError %></p>
+<% } %>
+
+<form class="form form--wide" method="post" action="<%= action %>">
+  <div class="form__field">
+    <label for="playerA">Player A</label>
+    <input id="playerA" name="playerA" type="text" minlength="2" maxlength="80" value="<%= values.playerA %>" required>
+    <% if (errs.playerA) { %><p class="field__error"><%= errs.playerA %></p><% } %>
+  </div>
+  <div class="form__field">
+    <label for="playerB">Player B</label>
+    <input id="playerB" name="playerB" type="text" minlength="2" maxlength="80" value="<%= values.playerB %>" required>
+    <% if (errs.playerB) { %><p class="field__error"><%= errs.playerB %></p><% } %>
+  </div>
+  <div class="form__field">
+    <label for="ratingA">Rating A</label>
+    <input id="ratingA" name="ratingA" type="number" min="0" max="4000" step="any" value="<%= values.ratingA %>" required>
+    <% if (errs.ratingA) { %><p class="field__error"><%= errs.ratingA %></p><% } %>
+  </div>
+  <div class="form__field">
+    <label for="ratingB">Rating B</label>
+    <input id="ratingB" name="ratingB" type="number" min="0" max="4000" step="any" value="<%= values.ratingB %>" required>
+    <% if (errs.ratingB) { %><p class="field__error"><%= errs.ratingB %></p><% } %>
+  </div>
+  <div class="form__field">
+    <label for="result">Result</label>
+    <select id="result" name="result" required>
+      <option value="A" <%= String(values.result) === 'A' ? 'selected' : '' %>>Team A wins</option>
+      <option value="draw" <%= String(values.result) === 'draw' ? 'selected' : '' %>>Draw</option>
+      <option value="B" <%= String(values.result) === 'B' ? 'selected' : '' %>>Team B wins</option>
+    </select>
+    <% if (errs.result) { %><p class="field__error"><%= errs.result %></p><% } %>
+  </div>
+  <div class="form__field">
+    <label for="kFactor">K-factor</label>
+    <select id="kFactor" name="kFactor" required>
+      <option value="16" <%= String(values.kFactor) === '16' ? 'selected' : '' %>>16 — stable</option>
+      <option value="24" <%= String(values.kFactor) === '24' ? 'selected' : '' %>>24 — standard</option>
+      <option value="32" <%= String(values.kFactor) === '32' ? 'selected' : '' %>>32 — fast</option>
+    </select>
+    <% if (errs.kFactor) { %><p class="field__error"><%= errs.kFactor %></p><% } %>
+  </div>
+  <div class="form__field">
+    <label for="status">Status</label>
+    <select id="status" name="status" required>
+      <option value="scheduled" <%= String(values.status) === 'scheduled' ? 'selected' : '' %>>Scheduled</option>
+      <option value="completed" <%= String(values.status) === 'completed' ? 'selected' : '' %>>Completed</option>
+      <option value="cancelled" <%= String(values.status) === 'cancelled' ? 'selected' : '' %>>Cancelled</option>
+    </select>
+    <% if (errs.status) { %><p class="field__error"><%= errs.status %></p><% } %>
+  </div>
+  <div class="form__field form__field--full">
+    <label for="notes">Notes</label>
+    <textarea id="notes" name="notes" maxlength="500" rows="3"><%= values.notes %></textarea>
+    <% if (errs.notes) { %><p class="field__error"><%= errs.notes %></p><% } %>
+  </div>
+  <div class="actions actions--full">
+    <button type="submit" class="button"><%= isEdit ? 'Save changes' : 'Create match' %></button>
+  </div>
+</form>
+<%- include('../partials/footer') %>
