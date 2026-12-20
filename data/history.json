@@ -1,34 +1,306 @@
 [
   {
-    "id": "5714f83a-3f15-4295-89a6-fd0bc65672fd",
+    "id": "73ec79e5-b30b-4a76-9af7-b022675f41f6",
     "input": {
-      "ratingA": 200,
-      "ratingB": 600,
+      "ratingA": 7,
+      "ratingB": 90,
       "result": "A",
       "kFactor": 16
     },
     "result": {
-      "newRatingA": 215,
-      "newRatingB": 585,
-      "changeA": 15,
-      "changeB": -15
+      "newRatingA": 17,
+      "newRatingB": 80,
+      "changeA": 10,
+      "changeB": -10
     },
-    "createdAt": "2026-12-13T16:19:13.932Z"
+    "createdAt": "2026-12-15T08:51:43.582Z"
   },
   {
-    "id": "b2737183-39e2-48fc-8fa7-93b79a94f5ce",
+    "id": "a74a1dd9-130a-43af-ae94-e8645ff175b3",
     "input": {
-      "ratingA": 500,
-      "ratingB": 300,
+      "ratingA": 3000,
+      "ratingB": 4000,
+      "result": "A",
+      "kFactor": 24
+    },
+    "result": {
+      "newRatingA": 3024,
+      "newRatingB": 3976,
+      "changeA": 24,
+      "changeB": -24
+    },
+    "createdAt": "2026-12-17T16:56:31.675Z"
+  },
+  {
+    "id": "0da61f64-a790-4d07-8677-8ddbf2fd0635",
+    "input": {
+      "ratingA": 3000,
+      "ratingB": 2000,
+      "result": "draw",
+      "kFactor": 16
+    },
+    "result": {
+      "newRatingA": 2992,
+      "newRatingB": 2008,
+      "changeA": -8,
+      "changeB": 8
+    },
+    "createdAt": "2026-12-17T16:57:43.520Z"
+  },
+  {
+    "id": "9724ddcd-5f21-4c3f-b76d-2b555c181fad",
+    "input": {
+      "ratingA": 1000,
+      "ratingB": 3000,
+      "result": "B",
+      "kFactor": 16
+    },
+    "result": {
+      "newRatingA": 1000,
+      "newRatingB": 3000,
+      "changeA": 0,
+      "changeB": 0
+    },
+    "createdAt": "2026-12-17T16:59:59.149Z"
+  },
+  {
+    "id": "29149d7b-7856-49fe-98d4-4019b68e3fb8",
+    "input": {
+      "ratingA": 9,
+      "ratingB": 0,
       "result": "A",
       "kFactor": 16
     },
     "result": {
-      "newRatingA": 504,
-      "newRatingB": 296,
-      "changeA": 4,
-      "changeB": -4
+      "newRatingA": 17,
+      "newRatingB": -8,
+      "changeA": 8,
+      "changeB": -8
     },
-    "createdAt": "2026-12-13T16:19:58.239Z"
+    "createdAt": "2026-12-17T17:06:10.881Z"
+  },
+  {
+    "id": "421c46dd-48cf-44d8-acb6-a1a8427997a0",
+    "input": {
+      "ratingA": 9,
+      "ratingB": 0,
+      "result": "A",
+      "kFactor": 16
+    },
+    "result": {
+      "newRatingA": 17,
+      "newRatingB": -8,
+      "changeA": 8,
+      "changeB": -8
+    },
+    "createdAt": "2026-12-17T17:07:57.502Z"
+  },
+  {
+    "id": "31eb43d8-128f-4f78-a9dd-6b54457974a6",
+    "input": {
+      "ratingA": 89,
+      "ratingB": 98,
+      "result": "A",
+      "kFactor": 16
+    },
+    "result": {
+      "newRatingA": 97,
+      "newRatingB": 90,
+      "changeA": 8,
+      "changeB": -8
+    },
+    "createdAt": "2026-12-17T17:08:08.153Z"
+  },
+  {
+    "id": "ef5901d5-9774-453f-bace-fc88772c4273",
+    "input": {
+      "ratingA": 89,
+      "ratingB": 98,
+      "result": "B",
+      "kFactor": 32
+    },
+    "result": {
+      "newRatingA": 73,
+      "newRatingB": 114,
+      "changeA": -16,
+      "changeB": 16
+    },
+    "createdAt": "2026-12-17T17:08:25.002Z"
+  },
+  {
+    "id": "3ee4a19b-8160-4ea9-ad6a-4e6235acad39",
+    "input": {
+      "ratingA": 2345,
+      "ratingB": 443,
+      "result": "B",
+      "kFactor": 32
+    },
+    "result": {
+      "newRatingA": 2313,
+      "newRatingB": 475,
+      "changeA": -32,
+      "changeB": 32
+    },
+    "createdAt": "2026-12-18T09:29:32.372Z"
+  },
+  {
+    "id": "a064deca-519c-4cae-bc0f-9ba306d99cc6",
+    "input": {
+      "ratingA": 90,
+      "ratingB": 78,
+      "result": "A",
+      "kFactor": 16
+    },
+    "result": {
+      "newRatingA": 98,
+      "newRatingB": 70,
+      "changeA": 8,
+      "changeB": -8
+    },
+    "createdAt": "2026-12-18T09:30:08.136Z"
+  },
+  {
+    "id": "e165e6d2-992f-43a2-bfd3-4921b16f1feb",
+    "input": {
+      "ratingA": 93,
+      "ratingB": 234,
+      "result": "A",
+      "kFactor": 16
+    },
+    "result": {
+      "newRatingA": 104,
+      "newRatingB": 223,
+      "changeA": 11,
+      "changeB": -11
+    },
+    "createdAt": "2026-12-18T11:40:05.528Z"
+  },
+  {
+    "id": "f2e5a73f-f3e1-41bd-896d-da4eedbed474",
+    "input": {
+      "ratingA": 29,
+      "ratingB": 300,
+      "result": "B",
+      "kFactor": 24
+    },
+    "result": {
+      "newRatingA": 25,
+      "newRatingB": 304,
+      "changeA": -4,
+      "changeB": 4
+    },
+    "createdAt": "2026-12-18T13:16:57.326Z"
+  },
+  {
+    "id": "c7b54821-2867-487c-8244-28585def525d",
+    "input": {
+      "ratingA": 500,
+      "ratingB": 40,
+      "result": "draw",
+      "kFactor": 24
+    },
+    "result": {
+      "newRatingA": 490,
+      "newRatingB": 50,
+      "changeA": -10,
+      "changeB": 10
+    },
+    "createdAt": "2026-12-18T14:51:19.527Z"
+  },
+  {
+    "id": "2f21b109-732e-419d-9afc-331cf106724f",
+    "input": {
+      "ratingA": 1500,
+      "ratingB": 1500,
+      "result": "A",
+      "kFactor": 16
+    },
+    "result": {
+      "newRatingA": 1508,
+      "newRatingB": 1492,
+      "changeA": 8,
+      "changeB": -8
+    },
+    "createdAt": "2026-12-20T14:35:50.843Z"
+  },
+  {
+    "id": "df77d9f1-b1e3-4b98-8bb5-f152c96053d3",
+    "input": {
+      "ratingA": 78,
+      "ratingB": 90,
+      "result": "draw",
+      "kFactor": 16
+    },
+    "result": {
+      "newRatingA": 78,
+      "newRatingB": 90,
+      "changeA": 0,
+      "changeB": 0
+    },
+    "createdAt": "2026-12-20T15:33:58.275Z"
+  },
+  {
+    "id": "5e4a5e68-9864-4469-9714-7f64d0180653",
+    "input": {
+      "ratingA": 93,
+      "ratingB": 100,
+      "result": "B",
+      "kFactor": 24
+    },
+    "result": {
+      "newRatingA": 81,
+      "newRatingB": 112,
+      "changeA": -12,
+      "changeB": 12
+    },
+    "createdAt": "2026-12-20T17:59:47.157Z"
+  },
+  {
+    "id": "e6b6b31b-8a3c-4da3-823c-79ecf151758b",
+    "input": {
+      "ratingA": 93,
+      "ratingB": 987,
+      "result": "B",
+      "kFactor": 24
+    },
+    "result": {
+      "newRatingA": 93,
+      "newRatingB": 987,
+      "changeA": 0,
+      "changeB": 0
+    },
+    "createdAt": "2026-12-20T18:01:00.261Z"
+  },
+  {
+    "id": "16cfa888-6deb-4bcc-9f19-1aef3d944240",
+    "input": {
+      "ratingA": 93,
+      "ratingB": 987,
+      "result": "draw",
+      "kFactor": 16
+    },
+    "result": {
+      "newRatingA": 101,
+      "newRatingB": 979,
+      "changeA": 8,
+      "changeB": -8
+    },
+    "createdAt": "2026-12-20T18:01:07.670Z"
+  },
+  {
+    "id": "b88199a6-5480-4689-b5eb-95ee778c2c89",
+    "input": {
+      "ratingA": 89,
+      "ratingB": 90,
+      "result": "A",
+      "kFactor": 16
+    },
+    "result": {
+      "newRatingA": 97,
+      "newRatingB": 82,
+      "changeA": 8,
+      "changeB": -8
+    },
+    "createdAt": "2026-12-20T18:01:19.155Z"
   }
 ]

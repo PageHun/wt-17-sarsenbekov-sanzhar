@@ -1,0 +1,78 @@
+<%- include('partials/header', { title }) %>
+<%
+  const v = values || {};
+  const errs = errors || {};
+  const CATEGORIES = {
+    A: { label: 'Team A wins', className: 'badge--completed' },
+    draw: { label: 'Draw', className: 'badge--scheduled' },
+    B: { label: 'Team B wins', className: 'badge--cancelled' },
+  };
+  const categoryOf = (value) => CATEGORIES[value] || { label: 'Unknown', className: '' };
+  const sign = (n) => (n >= 0 ? `+${n}` : `${n}`);
+%>
+<h1 class="title page-title"><%= title %></h1>
+<form class="form" method="post" action="/calculator">
+  <div class="form__field">
+    <label for="ratingA">Team A rating</label>
+    <input id="ratingA" name="ratingA" type="number" min="0" max="4000" step="any" value="<%= v.ratingA ?? '' %>" required>
+    <% if (errs.ratingA) { %><p class="field__error"><%= errs.ratingA %></p><% } %>
+  </div>
+  <div class="form__field">
+    <label for="ratingB">Team B rating</label>
+    <input id="ratingB" name="ratingB" type="number" min="0" max="4000" step="any" value="<%= v.ratingB ?? '' %>" required>
+    <% if (errs.ratingB) { %><p class="field__error"><%= errs.ratingB %></p><% } %>
+  </div>
+  <div class="form__field">
+    <label for="result">Result</label>
+    <select id="result" name="result" required>
+      <option value="A" <%= String(v.result ?? 'A') === 'A' ? 'selected' : '' %>>Team A wins</option>
+      <option value="draw" <%= String(v.result ?? 'A') === 'draw' ? 'selected' : '' %>>Draw</option>
+      <option value="B" <%= String(v.result ?? 'A') === 'B' ? 'selected' : '' %>>Team B wins</option>
+    </select>
+    <% if (errs.result) { %><p class="field__error"><%= errs.result %></p><% } %>
+  </div>
+  <div class="form__field">
+    <label for="kFactor">K-factor</label>
+    <select id="kFactor" name="kFactor" required>
+      <option value="16" <%= String(v.kFactor ?? '24') === '16' ? 'selected' : '' %>>16 — stable</option>
+      <option value="24" <%= String(v.kFactor ?? '24') === '24' ? 'selected' : '' %>>24 — standard</option>
+      <option value="32" <%= String(v.kFactor ?? '24') === '32' ? 'selected' : '' %>>32 — fast</option>
+    </select>
+    <% if (errs.kFactor) { %><p class="field__error"><%= errs.kFactor %></p><% } %>
+  </div>
+  <div class="actions">
+    <button type="submit" class="button">Calculate ratings</button>
+  </div>
+</form>
+
+<% if (result) { %>
+  <section class="result">
+    <h2>Result</h2>
+    <p><strong>Input:</strong> Team A = <%= v.ratingA %>, Team B = <%= v.ratingB %>, K-factor = <%= v.kFactor %></p>
+    <p>
+      <strong>New ratings:</strong>
+      Team A: <%= v.ratingA %> &rarr; <%= result.newRatingA %> (<%= sign(result.changeA) %>),
+      Team B: <%= v.ratingB %> &rarr; <%= result.newRatingB %> (<%= sign(result.changeB) %>)
+    </p>
+    <% const category = categoryOf(v.result); %>
+    <p><strong>Category:</strong> <span class="badge <%= category.className %>"><%= category.label %></span></p>
+  </section>
+<% } %>
+
+<section class="card">
+  <h2>Last 10 calculations</h2>
+  <% if (!history || history.length === 0) { %>
+    <p>No calculations yet.</p>
+  <% } else { %>
+    <ul class="history-list">
+      <% history.forEach((entry) => { const cat = categoryOf(entry.input.result); %>
+        <li>
+          <%= entry.createdAt %> — A <%= entry.input.ratingA %> &rarr; <%= entry.result.newRatingA %>,
+          B <%= entry.input.ratingB %> &rarr; <%= entry.result.newRatingB %>
+          <span class="badge <%= cat.className %>"><%= cat.label %></span>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</section>
+<%- include('partials/footer') %>

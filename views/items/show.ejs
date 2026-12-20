@@ -1,0 +1,42 @@
+<%- include('../partials/header', { title }) %>
+<div class="page-header">
+  <h1 class="title page-title"><%= item.playerA %> vs <%= item.playerB %></h1>
+  <a class="button button--secondary" href="/matches">Back to list</a>
+</div>
+
+<% if (message) { %>
+  <p class="flash" role="status"><%= message %></p>
+<% } %>
+
+<section class="card">
+  <dl class="details">
+    <dt>Player A</dt>
+    <dd><%= item.playerA %></dd>
+    <dt>Player B</dt>
+    <dd><%= item.playerB %></dd>
+    <dt>Rating A</dt>
+    <dd><%= item.ratingA %></dd>
+    <dt>Rating B</dt>
+    <dd><%= item.ratingB %></dd>
+    <dt>Result</dt>
+    <dd><%= item.result %></dd>
+    <dt>K-factor</dt>
+    <dd><%= item.kFactor %></dd>
+    <dt>Status</dt>
+    <dd><span class="badge badge--<%= item.status %>"><%= item.status %></span></dd>
+    <dt>Notes</dt>
+    <dd><%= item.notes || '—' %></dd>
+    <dt>Created</dt>
+    <dd><%= item.createdAt %></dd>
+    <dt>Updated</dt>
+    <dd><%= item.updatedAt %></dd>
+  </dl>
+</section>
+
+<div class="actions-row">
+  <a class="button" href="/matches/<%= item.id %>/edit">Edit</a>
+  <form method="post" action="/matches/<%= item.id %>/delete" onsubmit="return confirm('Delete this match?');">
+    <button class="button button--danger" type="submit">Delete</button>
+  </form>
+</div>
+<%- include('../partials/footer') %>

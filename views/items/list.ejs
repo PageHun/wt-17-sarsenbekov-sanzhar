@@ -1,0 +1,121 @@
+<%- include('../partials/header', { title }) %>
+<div class="page-header">
+  <h1 class="title page-title"><%= title %></h1>
+  <a class="button" href="/matches/new">New match</a>
+</div>
+
+<% if (message) { %>
+  <p class="flash" role="status"><%= message %></p>
+<% } %>
+
+<form class="filters" method="get" action="/matches">
+  <div class="filters__field">
+    <label for="q">Search</label>
+    <input id="q" name="q" type="search" maxlength="100" value="<%= filters.q %>" placeholder="Player or note">
+  </div>
+  <div class="filters__field">
+    <label for="result">Result</label>
+    <select id="result" name="result">
+      <option value="">All results</option>
+      <option value="A" <%= filters.result === 'A' ? 'selected' : '' %>>Team A wins</option>
+      <option value="draw" <%= filters.result === 'draw' ? 'selected' : '' %>>Draw</option>
+      <option value="B" <%= filters.result === 'B' ? 'selected' : '' %>>Team B wins</option>
+    </select>
+  </div>
+  <div class="filters__field">
+    <label for="status">Status</label>
+    <select id="status" name="status">
+      <option value="">All statuses</option>
+      <option value="scheduled" <%= filters.status === 'scheduled' ? 'selected' : '' %>>Scheduled</option>
+      <option value="completed" <%= filters.status === 'completed' ? 'selected' : '' %>>Completed</option>
+      <option value="cancelled" <%= filters.status === 'cancelled' ? 'selected' : '' %>>Cancelled</option>
+    </select>
+  </div>
+  <div class="filters__field">
+    <label for="sort">Sort by</label>
+    <select id="sort" name="sort">
+      <%
+        const sortOptions = [
+          ['createdAt', 'Created'],
+          ['updatedAt', 'Updated'],
+          ['playerA', 'Player A'],
+          ['playerB', 'Player B'],
+          ['ratingA', 'Rating A'],
+          ['ratingB', 'Rating B'],
+          ['result', 'Result'],
+          ['status', 'Status'],
+        ];
+      %>
+      <% sortOptions.forEach(([value, label]) => { %>
+        <option value="<%= value %>" <%= filters.sort === value ? 'selected' : '' %>><%= label %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="filters__field">
+    <label for="order">Order</label>
+    <select id="order" name="order">
+      <option value="asc" <%= filters.order === 'asc' ? 'selected' : '' %>>Ascending</option>
+      <option value="desc" <%= filters.order === 'desc' ? 'selected' : '' %>>Descending</option>
+    </select>
+  </div>
+  <div class="filters__actions">
+    <button class="button" type="submit">Apply</button>
+    <a class="button button--secondary" href="/matches">Reset</a>
+  </div>
+</form>
+
+<% if (!matches.length) { %>
+  <p class="empty">No matches found.</p>
+<% } else { %>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Players</th>
+          <th>Ratings</th>
+          <th>Result</th>
+          <th>K</th>
+          <th>Status</th>
+          <th>Updated</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% matches.forEach((item) => { %>
+          <tr>
+            <td>
+              <a class="table__link" href="/matches/<%= item.id %>">
+                <%= item.playerA %> vs <%= item.playerB %>
+              </a>
+            </td>
+            <td><%= item.ratingA %> / <%= item.ratingB %></td>
+            <td><%= item.result %></td>
+            <td><%= item.kFactor %></td>
+            <td><span class="badge badge--<%= item.status %>"><%= item.status %></span></td>
+            <td><%= item.updatedAt %></td>
+            <td class="table__actions">
+              <a href="/matches/<%= item.id %>/edit">Edit</a>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<nav class="pagination" aria-label="Pagination">
+  <% if (pagination.prevUrl) { %>
+    <a class="button button--secondary" rel="prev" href="<%= pagination.prevUrl %>">Previous</a>
+  <% } else { %>
+    <span class="button button--disabled" aria-disabled="true">Previous</span>
+  <% } %>
+  <span class="pagination__info">
+    Page <%= pagination.page %> of <%= pagination.totalPages %> (<%= pagination.total %> total)
+  </span>
+  <% if (pagination.nextUrl) { %>
+    <a class="button button--secondary" rel="next" href="<%= pagination.nextUrl %>">Next</a>
+  <% } else { %>
+    <span class="button button--disabled" aria-disabled="true">Next</span>
+  <% } %>
+</nav>
+<%- include('../partials/footer') %>
